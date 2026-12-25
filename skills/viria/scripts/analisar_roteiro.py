@@ -8,9 +8,11 @@ O julgamento de promessa, prova e adaptação é do QA da SKILL.md.
 
 Uso: python3 analisar_roteiro.py roteiro.txt [--pps 2.5]
 Aceita .txt/.md em UTF-8. Se houver tabela Markdown com coluna "Fala",
-só essa coluna é medida e o resto do arquivo é ignorado. Sem ela, o
-texto inteiro é medido, exceto títulos (#) e outras tabelas: nesse caso
-o arquivo deve conter só a fala, sem briefing nem QA.
+só essa coluna é medida e o resto do arquivo é ignorado. Sem ela, se
+houver rótulo "NARRAÇÃO:" (ou NARRADOR, LOCUÇÃO, FALA), mede do rótulo
+até o próximo título (#). Sem nenhum dos dois, o texto inteiro é medido,
+exceto títulos e outras tabelas: nesse caso o arquivo deve conter só a
+fala. Marcações entre colchetes, como [VISUAL: ...], nunca são fala.
 Sai com código 2 se a entrada for inválida ou não tiver fala.
 """
 import argparse
@@ -43,18 +45,29 @@ CTAS = {
     "inscrever": r"\binscrev[ae]\b|\bsubscribe\b",
 }
 SEGUNDOS_DO_GANCHO = 3
+MARCACAO = re.compile(r"\[[^\]\n]*\](?!\()")  # [VISUAL: ...], mas não [link](url)
+ROTULO = re.compile(r"[*_]*(?:narraç[ãa]o|narradora?|locuç[ãa]o|fala)[*_]*:[*_\s]*",
+                    re.IGNORECASE)
 
 
 def extrair_fala(texto: str) -> tuple[str, int]:
     """Devolve a fala e o número de tabelas com coluna Fala."""
-    corrido, falas, tabelas = [], [], 0
-    coluna, em_tabela = None, False
-    for linha in texto.splitlines():
+    corrido, narrado, falas, tabelas = [], [], [], 0
+    coluna, em_tabela, narrando = None, False, False
+    for linha in MARCACAO.sub(" ", texto).splitlines():
         linha = linha.strip()
         if not linha.startswith("|"):
             em_tabela = False
-            if linha and not linha.startswith("#"):
+            if linha.startswith("#"):
+                narrando = False
+                continue
+            if rotulo := ROTULO.match(linha):
+                narrando = True
+                linha = linha[rotulo.end():]
+            if linha:
                 corrido.append(linha)
+                if narrando and not linha.startswith(">"):
+                    narrado.append(linha)
             continue
         celulas = [c.strip() for c in linha.removeprefix("|").removesuffix("|").split("|")]
         if not em_tabela:
@@ -67,7 +80,7 @@ def extrair_fala(texto: str) -> tuple[str, int]:
             continue
         if coluna < len(celulas) and celulas[coluna]:
             falas.append(celulas[coluna])
-    return " ".join(falas if tabelas else corrido), tabelas
+    return " ".join(falas if tabelas else narrado or corrido), tabelas
 
 
 def velocidade(valor: str) -> float:
@@ -108,8 +121,9 @@ def main() -> int:
         print(f"Primeira frase (gancho): {tamanhos[0]} palavras — \"{frases[0][:110]}\"")
         limite = math.ceil(args.pps * SEGUNDOS_DO_GANCHO)
         if tamanhos[0] > limite:
-            print(f"  AVISO: gancho longo; em ~{SEGUNDOS_DO_GANCHO}s cabem {limite} palavras a "
-                  f"{args.pps} palavras/s. Encurte ou divida em duas frases.")
+            print(f"  DICA de ritmo: gancho longo; em ~{SEGUNDOS_DO_GANCHO}s cabem {limite} "
+                  f"palavras a {args.pps} palavras/s. Confira se a tensão aparece cedo; "
+                  "o tamanho sozinho não prevê retenção.")
     if tamanhos:
         media = sum(tamanhos) / len(tamanhos)
         print(f"Frases: {len(frases)} · média {media:.1f} palavras · maior {max(tamanhos)} · menor {min(tamanhos)}")

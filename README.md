@@ -65,7 +65,8 @@ também `references/evidencias-e-calibracao.md`.
 python3 skills/viria/scripts/analisar_roteiro.py roteiro.txt --pps 2.5
 ```
 
-Aceita o roteiro em tabela (mede só a coluna "Fala") ou um arquivo que
+Aceita três formatos: tabela (mede só a coluna "Fala"), roteiro com
+rótulo `NARRAÇÃO:` e marcações como `[VISUAL: …]`, ou um arquivo que
 contenha apenas a fala.
 
 **Testes dos scripts:**

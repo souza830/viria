@@ -12,6 +12,11 @@
   resto do arquivo; reconhece mais formas de CTA e menos falsos
   positivos em inglês; limite do gancho segue `--pps`; entrada inválida
   ou sem fala sai com código 2.
+- `analisar_roteiro.py`: lê roteiro com rótulo `NARRAÇÃO:` e ignora
+  marcações entre colchetes.
+- "Gancho longo" vira dica de ritmo: o tamanho sozinho não prevê
+  retenção.
+- Recap final vira teste, e dado do próprio canal vence estudo externo.
 - Testes automatizados e GitHub Actions.
 
 ## 1.1.0 — 2026-12-25

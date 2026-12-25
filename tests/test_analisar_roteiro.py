@@ -85,6 +85,45 @@ class PedidosDeAcao(Base):
         self.assertIn("3 pedidos de ação", r.stdout)
 
 
+class RoteiroComMarcacoes(Base):
+    ROTEIRO = ("# Roteiro de vinte palavras que não são fala\n\n"
+               "> alvo 70 s · vertical 9:16\n"
+               "Placar: janelas.\n\n"
+               "## CENA 01 — Gancho\n"
+               "[VISUAL: homem na janela] [CÂMERA: close]\n"
+               "NARRAÇÃO: Esse homem tapa\n"
+               "[SOM: tijolo]\n"
+               "a própria janela.\n\n"
+               "## CENA 02 — Truque\n"
+               "NARRAÇÃO: \"Que janela?\"\n\n"
+               "## Fontes\n"
+               "Livro de história econômica.\n")
+
+    def test_conta_so_a_narracao(self):
+        r = self.analisar(self.ROTEIRO)
+        self.assertIn("Palavras faladas: 8\n", r.stdout)
+
+    def test_gancho_atravessa_a_marcacao(self):
+        r = self.analisar(self.ROTEIRO)
+        self.assertIn('"Esse homem tapa a própria janela"', r.stdout)
+
+    def test_rotulo_aceita_negrito_e_outros_nomes(self):
+        for rotulo in ("**NARRAÇÃO:**", "NARRADOR:", "Narração:", "FALA:", "LOCUÇÃO:"):
+            with self.subTest(rotulo=rotulo):
+                r = self.analisar(f"Título solto\n{rotulo} Uma frase.\n")
+                self.assertIn("Palavras faladas: 2\n", r.stdout)
+
+    def test_colchetes_nao_sao_fala_em_nenhum_formato(self):
+        for texto in ("Uma frase [PROVA NECESSÁRIA: fonte].",
+                      "| Tempo | Fala |\n|---|---|\n| 0s | [pausa] Uma frase. |"):
+            with self.subTest(texto=texto):
+                self.assertIn("Palavras faladas: 2\n", self.analisar(texto).stdout)
+
+    def test_texto_de_link_continua_sendo_fala(self):
+        r = self.analisar("Veja [a fonte](exemplo).")
+        self.assertIn("Palavras faladas: 4\n", r.stdout)
+
+
 class TamanhoDoGancho(Base):
     OITO = "Um dois três quatro cinco seis sete oito. Fim."
     NOVE = "Um dois três quatro cinco seis sete oito nove. Fim."
@@ -92,8 +131,11 @@ class TamanhoDoGancho(Base):
     def test_gancho_que_cabe_em_3s_passa(self):
         self.assertNotIn("gancho longo", self.analisar(self.OITO).stdout)
 
-    def test_gancho_acima_de_3s_gera_aviso(self):
-        self.assertIn("gancho longo", self.analisar(self.NOVE).stdout)
+    def test_gancho_acima_de_3s_gera_dica_de_ritmo(self):
+        saida = self.analisar(self.NOVE).stdout
+        self.assertIn("DICA de ritmo: gancho longo", saida)
+        self.assertIn("não prevê retenção", saida)
+        self.assertNotIn("AVISO: gancho", saida)
 
     def test_limite_acompanha_a_velocidade_da_fala(self):
         self.assertNotIn("gancho longo",

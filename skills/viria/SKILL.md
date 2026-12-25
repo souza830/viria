@@ -226,8 +226,12 @@ confronte o roteiro com `references/evidencias-e-calibracao.md`:
   identidade visual constante, cena nova a cada vídeo.
 - **Lista dentro da história:** listicle rendeu 2,12× e mais
   salvamentos; história, 1,50×. Numere os movimentos dentro da cena
-  (1/3, 2/3, 3/3), feche com recap curto (1,52×) e especifique
+  (1/3, 2/3, 3/3) e especifique
   mudança visual a cada 2,5–4 s (10–25 cortes/min, 1,53×).
+- **Recap final é teste, não regra:** o mesmo estudo achou 1,52×, mas
+  é correlação. Se a curva do canal cai na conclusão, corte direto
+  para a saída e compare os segundos finais. Dado do próprio canal
+  vence estudo externo.
 - **Envio > comentário para alcance:** no Instagram, share rate vem
   logo depois de skip rate e comment rate é a última das taxas.
   Objetivo de descoberta desenha o fim para envio a pessoa nomeável
@@ -267,8 +271,10 @@ Salvo pedido contrário ("só o roteiro"), entregue nesta ordem:
 
 Modelo pronto: `templates/roteiro.md`. Briefing estruturado:
 `templates/briefing-roteiro.json`. Checagem mecânica de um texto:
-`scripts/analisar_roteiro.py` (mede só a coluna "Fala" da tabela; sem
-tabela, passe um arquivo que contenha apenas a fala).
+`scripts/analisar_roteiro.py` (mede só a coluna "Fala" da tabela ou os
+trechos com rótulo `NARRAÇÃO:`; sem eles, passe um arquivo que contenha
+apenas a fala). "Gancho longo" é dica de ritmo: não desconte nota de
+retenção só pela contagem de palavras.
 
 ## Rubrica de QA (0–100, antes de entregar)
 
@@ -284,7 +290,8 @@ tabela, passe um arquivo que contenha apenas a fala).
   e usados a favor (exemplos, palavras, referências certas)?
 - **Saída (10):** CTA único e proporcional; para alcance, desenho de
   envio a pessoa nomeável ou salvamento consultável (comentário é a
-  taxa mais fraca para descoberta); recap/loop fechando a promessa?
+  taxa mais fraca para descoberta); promessa fechada sem explicar a
+  moral de novo?
 
 **Tetos anti-inflação (obrigatórios):** pré-publicação, máximo 90 —
 91–100 só com dados reais vs. mediana do próprio canal. Sem

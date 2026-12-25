@@ -21,6 +21,9 @@ número.
 5. **Afirmação de guru/ferramenta vendendo o próprio produto:**
    só entra como hipótese a testar.
 
+**Dado do próprio canal, no mesmo formato, vence os níveis 2 a 5.**
+Com poucos vídeos, ele é hipótese: teste antes de virar regra.
+
 ## Achados que mudam a escrita
 
 **Abertura é uma métrica separada do resto.** No YouTube Shorts,
@@ -49,7 +52,8 @@ em vez de escolher entre lista e história; (b) primeiro frame é
 lugar/objeto reconhecível em ação (cozinha, celular com "desculpa"
 digitado), não símbolo abstrato saturado; (c) personagem recorrente
 é o "apresentador habitual" do canal dark — mesma identidade visual
-vídeo após vídeo; (d) feche com recap de 3 palavras antes do CTA;
+vídeo após vídeo; (d) teste recap de 3 palavras antes do CTA e
+mantenha só se a curva do canal não cair na conclusão;
 (e) especifique cortes/mudanças visuais a cada 2,5–4 s no roteiro.
 
 **Duração: os dados brigam, então não encha linguiça.** Buffer

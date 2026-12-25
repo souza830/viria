@@ -41,8 +41,8 @@ skills/viria/
     analisar_roteiro.py           checagem mecânica: palavras, duração,
                                   gancho, clichês, CTAs empilhados
 examples/
-  roteiro-validado-inversao-de-culpa.md
-                                  roteiro real validado contra vídeos
+  roteiro-comparado-inversao-de-culpa.md
+                                  roteiro comparado com vídeos
                                   acima de 1M de views, recalibrado após
                                   pesquisa externa (QA 87 → 78 → v2 84)
 ```
@@ -63,6 +63,15 @@ também `references/evidencias-e-calibracao.md`.
 
 ```bash
 python3 skills/viria/scripts/analisar_roteiro.py roteiro.txt --pps 2.5
+```
+
+Aceita o roteiro em tabela (mede só a coluna "Fala") ou um arquivo que
+contenha apenas a fala.
+
+**Testes dos scripts:**
+
+```bash
+python3 -m unittest discover tests
 ```
 
 ## Regras de ouro

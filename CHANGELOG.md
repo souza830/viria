@@ -1,5 +1,19 @@
 # Changelog
 
+## Não lançado
+
+- Texto do gancho na tela tem uma regra só: frase de 3–7 palavras,
+  legível no mudo. Antes, SKILL.md e catálogo de ganchos divergiam.
+- Final do vídeo curto depende do objetivo: envio ou salvamento para
+  alcance, loop para conclusão, pergunta para comunidade.
+- Exemplo passa de "validado" para "comparado": não há dado de
+  publicação. Arquivo renomeado.
+- `analisar_roteiro.py`: acha a coluna "Fala" pelo cabeçalho e ignora o
+  resto do arquivo; reconhece mais formas de CTA e menos falsos
+  positivos em inglês; limite do gancho segue `--pps`; entrada inválida
+  ou sem fala sai com código 2.
+- Testes automatizados e GitHub Actions.
+
 ## 1.1.0 — 2026-12-25
 
 Recalibração após pesquisa externa (redes sociais, fórum de

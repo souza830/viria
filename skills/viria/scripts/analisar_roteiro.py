@@ -7,11 +7,14 @@ variação de frases, clichês conhecidos e CTAs empilhados.
 O julgamento de promessa, prova e adaptação é do QA da SKILL.md.
 
 Uso: python3 analisar_roteiro.py roteiro.txt [--pps 2.5]
-Aceita .txt/.md; linhas de tabela Markdown têm só a coluna de fala
-considerada quando a linha começa com '|' (2ª célula). Sem tabela,
-usa o texto inteiro, ignorando títulos (#) e linhas de metadado.
+Aceita .txt/.md em UTF-8. Se houver tabela Markdown com coluna "Fala",
+só essa coluna é medida e o resto do arquivo é ignorado. Sem ela, o
+texto inteiro é medido, exceto títulos (#) e outras tabelas: nesse caso
+o arquivo deve conter só a fala, sem briefing nem QA.
+Sai com código 2 se a entrada for inválida ou não tiver fala.
 """
 import argparse
+import math
 import re
 import sys
 from pathlib import Path
@@ -25,37 +28,76 @@ CLICHES = [
     "you won't believe", "in this video", "did you know",
     "unlock your", "game-changer", "let's dive in",
 ]
-CTAS = ["curte", "comenta", "compartilha", "segue", "salva",
-        "clica", "link na bio", "like", "comment", "share",
-        "follow", "subscribe", "inscreva-se"]
+# Uma entrada por ação: formas do mesmo verbo contam uma vez. Palavras
+# ambíguas ("like", "share", "curta") só contam em construção de pedido.
+CTAS = {
+    "curtir": r"\bcurte\b|\bcurta\s+(?:o|este|esse|aí|e)\b"
+              r"|\b(?:deixa|deixe|dá|dê)\s+(?:o|um|seu|teu)\s+like\b"
+              r"|\b(?:hit|smash)\s+(?:the\s+)?like\b|\blike\s+and\b",
+    "comentar": r"\bcoment[ae]\b|\bcomment\s+below\b|\bleave\s+a\s+comment\b",
+    "compartilhar": r"\bcompartilh[ae]\b|\bshare\s+(?:this|it)\b",
+    "enviar": r"\bmand[ae]\b|\benvi[ae]\b|\bsend\s+(?:this|it)\b",
+    "seguir": r"\bsegue\b|\bsiga\b|\bfollow\s+(?:me|us|for)\b",
+    "salvar": r"\bsalv[ae]\b|\bsave\s+(?:this|it)\b",
+    "clicar": r"\bcli(?:ca|que)\b|\blink\s+na\s+bio\b|\blink\s+in\s+bio\b",
+    "inscrever": r"\binscrev[ae]\b|\bsubscribe\b",
+}
+SEGUNDOS_DO_GANCHO = 3
 
 
-def extrair_fala(texto: str) -> str:
-    falas = []
+def extrair_fala(texto: str) -> tuple[str, int]:
+    """Devolve a fala e o número de tabelas com coluna Fala."""
+    corrido, falas, tabelas = [], [], 0
+    coluna, em_tabela = None, False
     for linha in texto.splitlines():
         linha = linha.strip()
-        if not linha or linha.startswith("#"):
+        if not linha.startswith("|"):
+            em_tabela = False
+            if linha and not linha.startswith("#"):
+                corrido.append(linha)
             continue
-        if linha.startswith("|"):
-            celulas = [c.strip() for c in linha.strip("|").split("|")]
-            if len(celulas) >= 2 and celulas[1] and set(celulas[1]) - {"-", " "}:
-                if celulas[1].lower() not in ("fala (exata)", "fala"):
-                    falas.append(celulas[1])
+        celulas = [c.strip() for c in linha.removeprefix("|").removesuffix("|").split("|")]
+        if not em_tabela:
+            em_tabela = True
+            coluna = next((i for i, c in enumerate(celulas)
+                           if re.match(r"\W*fala\b", c, re.IGNORECASE)), None)
+            tabelas += coluna is not None
             continue
-        falas.append(linha)
-    return " ".join(falas)
+        if coluna is None or all(re.fullmatch(r":?-+:?", c) for c in celulas):
+            continue
+        if coluna < len(celulas) and celulas[coluna]:
+            falas.append(celulas[coluna])
+    return " ".join(falas if tabelas else corrido), tabelas
+
+
+def velocidade(valor: str) -> float:
+    pps = float(valor)
+    if not (math.isfinite(pps) and pps > 0):
+        raise argparse.ArgumentTypeError("use um número maior que zero")
+    return pps
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("arquivo")
-    ap.add_argument("--pps", type=float, default=2.5,
+    ap.add_argument("--pps", type=velocidade, default=2.5,
                     help="palavras por segundo da narração (padrão 2.5)")
     args = ap.parse_args()
 
-    texto = Path(args.arquivo).read_text(encoding="utf-8")
-    fala = extrair_fala(texto)
+    try:
+        texto = Path(args.arquivo).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as erro:
+        print(f"ERRO: não foi possível ler {args.arquivo}: {erro}", file=sys.stderr)
+        return 2
+    fala, tabelas = extrair_fala(texto)
     palavras = re.findall(r"[\wÀ-ÿ']+", fala)
+    if not palavras:
+        print("ERRO: nenhuma fala encontrada. Preencha a coluna \"Fala\" da tabela "
+              "ou passe um arquivo só com a fala.", file=sys.stderr)
+        return 2
+    if tabelas > 1:
+        print(f"AVISO: {tabelas} tabelas com coluna Fala somadas — "
+              "para medir uma versão, deixe só a tabela dela no arquivo.")
     frases = [f.strip() for f in re.split(r"[.!?…]+", fala) if f.strip()]
     tamanhos = [len(re.findall(r"[\wÀ-ÿ']+", f)) for f in frases]
     baixo = fala.lower()
@@ -64,8 +106,10 @@ def main() -> int:
     print(f"Duração estimada: {len(palavras) / args.pps:.1f}s a {args.pps} palavras/s")
     if frases:
         print(f"Primeira frase (gancho): {tamanhos[0]} palavras — \"{frases[0][:110]}\"")
-        if tamanhos[0] > 18:
-            print("  AVISO: gancho longo; tensão precisa caber em ~3s (7-9 palavras) ou vir em duas frases curtas.")
+        limite = math.ceil(args.pps * SEGUNDOS_DO_GANCHO)
+        if tamanhos[0] > limite:
+            print(f"  AVISO: gancho longo; em ~{SEGUNDOS_DO_GANCHO}s cabem {limite} palavras a "
+                  f"{args.pps} palavras/s. Encurte ou divida em duas frases.")
     if tamanhos:
         media = sum(tamanhos) / len(tamanhos)
         print(f"Frases: {len(frases)} · média {media:.1f} palavras · maior {max(tamanhos)} · menor {min(tamanhos)}")
@@ -77,9 +121,9 @@ def main() -> int:
     achados = [c for c in CLICHES if c in baixo]
     if achados:
         print("Clichês/aberturas proibidas encontrados:", ", ".join(sorted(set(achados))))
-    ctas = [c for c in CTAS if re.search(rf"\b{re.escape(c)}\b", baixo)]
+    ctas = [acao for acao, padrao in CTAS.items() if re.search(padrao, baixo)]
     if len(ctas) > 2:
-        print(f"AVISO: {len(ctas)} pedidos de ação ({', '.join(ctas)}) — CTA deve ser único.")
+        print(f"AVISO: {len(ctas)} pedidos de ação ({', '.join(ctas)}) — CTA deve ser único; confira se são pedidos mesmo.")
     numeros = re.findall(r"\d+[\d.,]*\s?%?", fala)
     print(f"Números citados (conferir fonte de cada um): {', '.join(numeros) if numeros else 'nenhum'}")
     perguntas = fala.count("?")

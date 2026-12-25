@@ -1,4 +1,4 @@
-# Roteiro Viria — Inversão de culpa (teste validado contra benchmarks +1M)
+# Roteiro Viria — Inversão de culpa (comparado com benchmarks +1M, ainda não publicado)
 
 Tema escolhido para continuar o vídeo dark/Formia: manipulação.
 Objetivo único: conclusão + comentário de experiência. Formato: Short/Reels/TikTok 44–48s, PT-BR informal, narrador faceless.
@@ -42,7 +42,7 @@ Contagem mecânica (analisar_roteiro.py): 111 palavras, 44,4s a 2,5 palavras/s (
 Gancho 21/25 (sem número/palavra-chave na fala) · Promessa e pagamento 18/20 · Retenção 17/20 (nome só aos 24s, segurado por micro-identificações) · Clareza 14/15 · Adaptação 9/10 · Saída 8/10 (pergunta forte, sem CTA de seguir — escolha deliberada de objetivo único).
 
 ## Veredito honesto
-Validado como teste forte, não como promessa de 1M. Os benchmarks são majoritariamente vídeos longos antigos de canais gigantes (Psych2Go tem 13,2M de inscritos): eles provam demanda e estrutura, não transferem views para um Short novo. O que decide é retenção real nos 3s e conclusão.
+Aprovado para teste, não validado: falta dado real de publicação, e nada aqui promete 1M. Os benchmarks são majoritariamente vídeos longos antigos de canais gigantes (Psych2Go tem 13,2M de inscritos): eles provam demanda e estrutura, não transferem views para um Short novo. O que decide é retenção real nos 3s e conclusão.
 
 ## Teste A/B (uma variável)
 Trocar só o gancho pela variante lista ("3 frases de quem inverte a culpa..."), manter o resto idêntico. Decidir por retenção aos 3s + taxa de conclusão, não por views brutas.

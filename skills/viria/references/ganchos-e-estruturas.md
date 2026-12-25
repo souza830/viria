@@ -12,8 +12,9 @@ Três canais, uma tensão:
 - **Fala:** a frase de abertura (abaixo).
 - **Imagem:** a cena mais estranha/forte do vídeo, já em movimento;
   rosto com emoção legível ou objeto em uso, nunca tela parada.
-- **Texto na tela:** 3–6 palavras, a palavra-chave da tensão
-  ("perdendo 40% aqui"), não a frase inteira repetida.
+- **Texto na tela:** frase-gancho de 3–7 palavras, legível no mudo
+  ("PEDIU DESCULPA DE NOVO?"). Nem rótulo de tema ("INVERSÃO DE
+  CULPA"), nem a fala inteira repetida.
 
 Teste dos 3 segundos: sem som, só imagem+texto, dá para entender a
 tensão? Sem imagem, só a fala, dá vontade de ouvir a próxima frase?

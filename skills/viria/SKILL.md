@@ -78,8 +78,10 @@ arquivo é o núcleo operacional.
 9. **Pagamento e saída.** Feche a promessa do gancho por completo
    — curiosidade aberta sem pagamento destrói confiança e o próximo
    vídeo. CTA único, proporcional ao objetivo e ao que foi entregue.
-   Em vídeo curto orgânico, prefira loop (última frase conecta na
-   primeira) ou pergunta que divide opiniões de verdade.
+   Em vídeo curto orgânico, o objetivo escolhe o final: alcance pede
+   envio a pessoa nomeável ou salvamento consultável; conclusão pede
+   loop (última frase conecta na primeira); comunidade pede pergunta
+   que divide opiniões de verdade.
 10. **QA de retenção + variantes de teste.** Rode o QA abaixo,
     pontue 0–100 pela rubrica, corrija o item mais fraco e entregue
     com 1 variável de teste A/B nomeada (trocar só o gancho, só a
@@ -163,7 +165,8 @@ arquivo é o núcleo operacional.
 **Formato muda a estrutura, não os princípios**
 - **Short/Reels/TikTok (15–90 s):** gancho 0–2 s, um único ponto,
   micro-pagamento até 25% do tempo, escalada ou lista em ordem
-  crescente de força, pagamento nos últimos 15%, loop ou pergunta.
+  crescente de força, pagamento nos últimos 15%, final conforme o
+  objetivo (etapa 9).
   30 s ≈ 70–80 palavras PT. Se não cabe, o ponto é grande demais —
   divida em série, não acelere a fala até virar ruído.
 - **Vídeo longo (5–20 min):** promessa + mapa rápido ("três coisas,
@@ -211,7 +214,8 @@ confronte o roteiro com `references/evidencias-e-calibracao.md`:
   benchmark do mesmo formato, teto de QA 85. Registre de cada
   benchmark: views/data, canal/inscritos, formato/duração, gancho,
   beats, o que transfere e o que não transfere.
-- **Texto de gancho na tela é a frase, não o rótulo:** estudo com
+- **Texto de gancho na tela é frase curta (3–7 palavras) legível no
+  mudo, não rótulo de tema nem cópia da fala inteira:** estudo com
   1.272 vídeos curtos achou gancho escrito na tela a 1,79× as views
   típicas da conta e gancho só falado a 0,62×. No mudo, os 3 s
   precisam se entender só por imagem + texto.
@@ -222,8 +226,12 @@ confronte o roteiro com `references/evidencias-e-calibracao.md`:
   identidade visual constante, cena nova a cada vídeo.
 - **Lista dentro da história:** listicle rendeu 2,12× e mais
   salvamentos; história, 1,50×. Numere os movimentos dentro da cena
-  (1/3, 2/3, 3/3), feche com recap curto (1,52×) e especifique
+  (1/3, 2/3, 3/3) e especifique
   mudança visual a cada 2,5–4 s (10–25 cortes/min, 1,53×).
+- **Recap final é teste, não regra:** o mesmo estudo achou 1,52×, mas
+  é correlação. Se a curva do canal cai na conclusão, corte direto
+  para a saída e compare os segundos finais. Dado do próprio canal
+  vence estudo externo.
 - **Envio > comentário para alcance:** no Instagram, share rate vem
   logo depois de skip rate e comment rate é a última das taxas.
   Objetivo de descoberta desenha o fim para envio a pessoa nomeável
@@ -254,7 +262,8 @@ Salvo pedido contrário ("só o roteiro"), entregue nesta ordem:
    escolhido marcado e o porquê em meia frase.
 3. **Roteiro em tabela:** tempo | fala (exata) | visual/cena |
    texto na tela | função do beat. Fala e texto na tela nunca
-   idênticos por padrão — texto reforça a palavra-chave.
+   idênticos por padrão. No gancho, o texto é frase curta legível no
+   mudo; nos demais beats, reforça a palavra-chave.
 4. **Contagem:** palavras, duração estimada na velocidade declarada,
    CTA e como o loop fecha (se houver).
 5. **QA:** nota 0–100 pela rubrica, item mais fraco e correção feita.
@@ -262,7 +271,10 @@ Salvo pedido contrário ("só o roteiro"), entregue nesta ordem:
 
 Modelo pronto: `templates/roteiro.md`. Briefing estruturado:
 `templates/briefing-roteiro.json`. Checagem mecânica de um texto:
-`scripts/analisar_roteiro.py`.
+`scripts/analisar_roteiro.py` (mede só a coluna "Fala" da tabela ou os
+trechos com rótulo `NARRAÇÃO:`; sem eles, passe um arquivo que contenha
+apenas a fala). "Gancho longo" é dica de ritmo: não desconte nota de
+retenção só pela contagem de palavras.
 
 ## Rubrica de QA (0–100, antes de entregar)
 
@@ -278,7 +290,8 @@ Modelo pronto: `templates/roteiro.md`. Briefing estruturado:
   e usados a favor (exemplos, palavras, referências certas)?
 - **Saída (10):** CTA único e proporcional; para alcance, desenho de
   envio a pessoa nomeável ou salvamento consultável (comentário é a
-  taxa mais fraca para descoberta); recap/loop fechando a promessa?
+  taxa mais fraca para descoberta); promessa fechada sem explicar a
+  moral de novo?
 
 **Tetos anti-inflação (obrigatórios):** pré-publicação, máximo 90 —
 91–100 só com dados reais vs. mediana do próprio canal. Sem
